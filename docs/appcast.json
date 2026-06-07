@@ -1,0 +1,22 @@
+{
+  "latestVersion": "1.0",
+  "minOSVersion": "14.0",
+  "releaseDate": "2026-06-07T09:00:00Z",
+  "downloads": {
+    "arm64": {
+      "url": "https://designstandup.app/DesignStandupBot-AppleSilicon.dmg",
+      "sha256": "PENDING-FILL-ON-NEXT-RELEASE-ARM"
+    },
+    "x86_64": {
+      "url": "https://designstandup.app/DesignStandupBot-Intel.dmg",
+      "sha256": "PENDING-FILL-ON-NEXT-RELEASE-INTEL"
+    }
+  },
+  "releaseNotes": [
+    {
+      "version": "1.0",
+      "date": "2026-06-07",
+      "markdown": "## What's in 1.0\n\n- Figma mentions, Jira issues, GitHub PRs, Trello cards, Linear issues, and Confluence mentions + inline tasks — all in one menu bar popover.\n- Native macOS notifications with per-source toggles.\n- Background refresh every 15/30/60 minutes.\n- Reduce Motion support."
+    }
+  ]
+}
