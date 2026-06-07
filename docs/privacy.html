@@ -262,14 +262,14 @@
     <header class="page-header">
       <div class="eyebrow">Legal</div>
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: 29 May 2026 &nbsp;·&nbsp; Author: Carlo Ciccarelli</p>
+      <p class="meta">Last updated: 7 June 2026 &nbsp;·&nbsp; Author: Carlo Ciccarelli</p>
     </header>
 
     <div class="summary-card" role="note" aria-label="Plain-English summary">
       <h2>Plain-English summary</h2>
       <ul>
         <li>Everything stays on your Mac. No analytics, no telemetry, no crash reports.</li>
-        <li>We only talk to the APIs you explicitly connect: Figma, Jira, GitHub, and Trello.</li>
+        <li>We only talk to the APIs you explicitly connect: Figma, Jira, GitHub, Trello, Linear, and Confluence.</li>
         <li>Your tokens live in the macOS Keychain. Your settings live in your local UserDefaults.</li>
         <li>Cached items live in your app's sandboxed Application Support folder, pruned after 30 days.</li>
         <li>No data is ever sent to us. There is no "us" server.</li>
@@ -352,6 +352,26 @@
               <td>macOS Keychain</td>
             </tr>
             <tr>
+              <td>Linear API Key</td>
+              <td>Auth header on Linear GraphQL requests</td>
+              <td>macOS Keychain</td>
+            </tr>
+            <tr>
+              <td>Confluence API Token</td>
+              <td>Basic Auth header on Confluence API requests</td>
+              <td>macOS Keychain</td>
+            </tr>
+            <tr>
+              <td>Confluence Base URL</td>
+              <td>Host for Confluence API requests</td>
+              <td>UserDefaults</td>
+            </tr>
+            <tr>
+              <td>Confluence User Email</td>
+              <td>Basic Auth identity for Confluence</td>
+              <td>UserDefaults</td>
+            </tr>
+            <tr>
               <td>Cached digest items</td>
               <td>Offline display + new-item detection. Items older than 30 days are pruned automatically.</td>
               <td><code>~/Library/Containers/com.designstandupbot/Data/Library/Application Support/cache/items.json</code></td>
@@ -379,11 +399,12 @@
       <p>Network requests are made <strong>only</strong> to:</p>
       <ul>
         <li><code>api.figma.com</code> — only when Figma credentials are configured and a refresh occurs</li>
-        <li><code>your-tenant.atlassian.net</code> — the host you configured, only when Jira credentials are configured</li>
+        <li><code>your-tenant.atlassian.net</code> — the host you configured, only when Jira and/or Confluence credentials are configured (Confluence uses the same host under <code>/wiki/rest/api</code>)</li>
         <li><code>api.github.com</code> (or your GitHub Enterprise host) — only when GitHub credentials are configured</li>
         <li><code>api.trello.com</code> — only when Trello credentials are configured and a refresh occurs</li>
+        <li><code>api.linear.app</code> — only when Linear credentials are configured and a refresh occurs</li>
       </ul>
-      <p>These requests carry your credentials in standard auth artifacts. Figma, Atlassian, GitHub, and Trello's own privacy policies govern how they handle those requests on their end.</p>
+      <p>These requests carry your credentials in standard auth artifacts. Figma, Atlassian (Jira / Confluence / Trello), GitHub, and Linear's own privacy policies govern how they handle those requests on their end.</p>
       <p>No requests are made to any other host. No requests are made to a server owned by the app author or any third party.</p>
 
       <hr>
@@ -411,11 +432,12 @@
       <hr>
 
       <h2>Third-party services</h2>
-      <p>When you connect Figma, Jira, GitHub, or Trello, you interact with their services subject to their own terms:</p>
+      <p>When you connect Figma, Jira, GitHub, Trello, Linear, or Confluence, you interact with their services subject to their own terms:</p>
       <ul>
         <li><a href="https://www.figma.com/legal/privacy/" rel="noopener">Figma Privacy Policy</a></li>
-        <li><a href="https://www.atlassian.com/legal/privacy-policy" rel="noopener">Atlassian (Jira / Trello) Privacy Policy</a></li>
+        <li><a href="https://www.atlassian.com/legal/privacy-policy" rel="noopener">Atlassian (Jira / Confluence / Trello) Privacy Policy</a></li>
         <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a></li>
+        <li><a href="https://linear.app/legal/privacy" rel="noopener">Linear Privacy Policy</a></li>
       </ul>
       <p>Design Standup has no user account, no server, and no backend. There is no third-party processor.</p>
 

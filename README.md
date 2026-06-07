@@ -3,8 +3,9 @@
 Your daily design standup, in the macOS menu bar.
 
 A native macOS menu bar app that aggregates **Figma mentions**, **Jira issues**,
-**GitHub PRs**, and **Trello cards** into one glanceable popover. Built for UX
-leads who don't want to start the day with seven browser tabs.
+**GitHub PRs**, **Trello cards**, **Linear issues**, and **Confluence mentions
++ inline tasks** into one glanceable popover. Built for UX leads who don't
+want to start the day with seven browser tabs.
 
 → **[Landing page & download](https://carlociccarelli.github.io/design-standup-bot/)**
 → **[Privacy Policy](PRIVACY.md)** · **[Third-party compliance](THIRD-PARTY-COMPLIANCE.md)**
@@ -76,7 +77,7 @@ is silent.
   in the app itself
 - Tokens live in the macOS Keychain; preferences in UserDefaults
 - Network requests **only** to the services you connect (Figma, Jira, GitHub,
-  Trello). Nothing else.
+  Trello, Linear, Confluence). Nothing else.
 
 Full details: [PRIVACY.md](PRIVACY.md).
 
