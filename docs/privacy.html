@@ -403,6 +403,7 @@
         <li><code>api.github.com</code> (or your GitHub Enterprise host) — only when GitHub credentials are configured</li>
         <li><code>api.trello.com</code> — only when Trello credentials are configured and a refresh occurs</li>
         <li><code>api.linear.app</code> — only when Linear credentials are configured and a refresh occurs</li>
+        <li><code>designstandup.app</code> — only when the app checks for updates (anonymous GET to <code>/appcast.json</code>); no credentials sent, no telemetry</li>
       </ul>
       <p>These requests carry your credentials in standard auth artifacts. Figma, Atlassian (Jira / Confluence / Trello), GitHub, and Linear's own privacy policies govern how they handle those requests on their end.</p>
       <p>No requests are made to any other host. No requests are made to a server owned by the app author or any third party.</p>

@@ -60,6 +60,7 @@ Network requests are made **only** to:
 - `api.github.com` (or your GitHub Enterprise host) — only when GitHub credentials are configured
 - `api.trello.com` — only when you have Trello credentials configured and a refresh occurs
 - `api.linear.app` — only when you have Linear credentials configured and a refresh occurs
+- `designstandup.app` — only when the app checks for updates (an anonymous GET to `/appcast.json`); no credentials sent, no user identifier, no body
 
 These requests carry your credentials in standard auth artifacts: `X-Figma-Token`,
 `Authorization: Basic ...` (Jira and Confluence), `Authorization: Bearer ...` (GitHub),
