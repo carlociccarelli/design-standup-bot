@@ -1,6 +1,6 @@
 # Privacy Policy — Design Standup
 
-**Last updated:** 7 June 2026
+**Last updated:** 26 December 2026
 **Author:** Carlo Ciccarelli
 
 This document describes what data Design Standup handles, where it lives,
@@ -14,10 +14,10 @@ The canonical, always-up-to-date version of this policy is at:
 ## Plain-English summary
 
 - Everything stays on your Mac. No analytics, no telemetry, no crash reports.
-- We only talk to the APIs you explicitly connect: Figma, Jira, GitHub, Trello, Linear, and Confluence.
+- We only talk to the APIs you explicitly connect: Figma, Jira, GitHub, Trello, and Confluence.
 - Your tokens live in the macOS Keychain. Your IDs live in your local UserDefaults.
-- Cached items live in your app's sandboxed Application Support folder, pruned after 30 days.
-- No data is ever sent to us. There is no "us" server.
+- Cached items live in your app's sandboxed Application Support folder, pruned after 6 months.
+- Your data is never sent to us. The Mac App Store version never contacts us at all.
 
 ---
 
@@ -27,7 +27,7 @@ The app handles only data you provide it directly:
 
 | Data | Why | Stored where | Retention |
 |------|-----|--------------|-----------|
-| Figma Personal Access Token | Auth header on Figma API requests | macOS Keychain | Until you Disconnect or remove the app |
+| Figma Personal Access Token | Auth header on Figma API requests | macOS Keychain | Until you Disconnect the service |
 | Figma Team ID | URL path for Figma API | UserDefaults | Same |
 | Figma File Keys (optional) | URL path for Figma API | UserDefaults | Same |
 | Jira API Token | Basic Auth header on Jira API requests | macOS Keychain | Same |
@@ -38,11 +38,10 @@ The app handles only data you provide it directly:
 | GitHub Repo Allow-list (optional) | Filter for the GitHub Search API query | UserDefaults | Same |
 | Trello API Key | Query string `?key=…` on Trello API requests | macOS Keychain | Same |
 | Trello User Token | Query string `?token=…` on Trello API requests | macOS Keychain | Same |
-| Linear API Key | Auth header on Linear GraphQL requests | macOS Keychain | Same |
 | Confluence API Token | Basic Auth header on Confluence API requests | macOS Keychain | Same |
 | Confluence Base URL | Host for Confluence API requests | UserDefaults | Same |
 | Confluence User Email | Basic Auth identity for Confluence | UserDefaults | Same |
-| Cached digest items | Offline display + new-item detection | App sandbox: `~/Library/Containers/com.designstandupbot/Data/Library/Application Support/cache/items.json` | Items older than 30 days are pruned on every save |
+| Cached digest items | Offline display + new-item detection | App sandbox: `~/Library/Containers/com.designstandupbot/Data/Library/Application Support/com.designstandupbot/items.json` | Items older than 6 months are pruned on every save |
 | Notification preferences | Per-source enable flags | UserDefaults | Same |
 | Snooze + read state | Local UX state | Cached items JSON | Snooze resets at midnight; read state preserved |
 
@@ -59,18 +58,20 @@ Network requests are made **only** to:
 - `your-tenant.atlassian.net` — the host you configured, only when Jira and/or Confluence credentials are configured (Confluence uses the same host under `/wiki/rest/api`)
 - `api.github.com` (or your GitHub Enterprise host) — only when GitHub credentials are configured
 - `api.trello.com` — only when you have Trello credentials configured and a refresh occurs
-- `api.linear.app` — only when you have Linear credentials configured and a refresh occurs
-- `designstandup.app` — only when the app checks for updates (an anonymous GET to `/appcast.json`); no credentials sent, no user identifier, no body
+- `designstandup.app` — only in the older direct-download version (the DMG), when it checks for updates: an anonymous GET to `/appcast.json`, with no credentials, user identifier or body
 
 These requests carry your credentials in standard auth artifacts: `X-Figma-Token`,
 `Authorization: Basic ...` (Jira and Confluence), `Authorization: Bearer ...` (GitHub),
-`?key=…&token=…` query parameters (Trello, per their API convention), and the raw
-API key in the `Authorization` header (Linear's convention).
-Figma, Atlassian (Jira / Confluence / Trello), GitHub, and Linear's privacy
+and `?key=…&token=…` query parameters (Trello, per their API convention).
+Figma, Atlassian (Jira / Confluence / Trello), and GitHub's privacy
 policies govern how they handle those requests on their end.
 
-No requests are made to any other host. No requests are made to a server owned
-by the app author or any third party.
+The Mac App Store version makes no update check: the App Store updates it. In the
+direct-download version the check reaches `designstandup.app`, the author's site,
+hosted on Vercel; as with any web request, the host sees your IP address, and you
+can turn the check off in Settings. Version 1.0 of the direct download could also
+connect to Linear (`api.linear.app`) with an API key kept in the Keychain. No
+requests are made to any other host.
 
 ---
 
@@ -80,21 +81,28 @@ by the app author or any third party.
 - No crash reporting (no Sentry, Crashlytics, anything)
 - No advertising SDKs
 - No third-party SDKs of any kind
-- No "phone home" requests to check for updates from us
+- No identifier or usage data in the direct-download version's update check
 - No data resale or sharing
-- No background data export beyond user-configured Figma / Jira / GitHub / Trello / Linear / Confluence fetches
+- No background data export beyond user-configured Figma / Jira / GitHub / Trello / Confluence fetches
+
+---
+
+## Apple
+
+If you chose in macOS to share diagnostics with app developers, Apple may give us
+crash reports from the Mac App Store version. Apple collects them under its own
+privacy policy; the app sends nothing itself.
 
 ---
 
 ## Third-party services
 
-When you connect Figma, Jira, GitHub, Trello, Linear, or Confluence, you are
+When you connect Figma, Jira, GitHub, Trello, or Confluence, you are
 interacting with their services subject to their own terms:
 
 - **Figma**: <https://www.figma.com/legal/privacy/>
 - **Atlassian (Jira / Confluence / Trello)**: <https://www.atlassian.com/legal/privacy-policy>
 - **GitHub**: <https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement>
-- **Linear**: <https://linear.app/legal/privacy>
 
 Design Standup does not have its own user account, server, or backend.
 There is no third-party processor.
@@ -124,9 +132,10 @@ The app does **not** request:
   This deletes the token from Keychain and the IDs/URLs from UserDefaults.
 - **Stop notifications** — Settings → toggle "Enable notifications" off, or
   revoke at the system level.
-- **Delete all local data** — quit the app and remove the app bundle. The sandbox
-  container at `~/Library/Containers/com.designstandupbot/` contains all app data
-  and is removed when you drag the app to Trash and empty it.
+- **Delete all local data** — first Disconnect each service, which removes its
+  token from the Keychain. Then quit the app, move it to the Trash, and delete the
+  folder `~/Library/Containers/com.designstandupbot/`. Moving the app to the Trash
+  alone does not remove either of these.
 
 ---
 

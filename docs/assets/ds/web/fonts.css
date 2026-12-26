@@ -1,0 +1,27 @@
+/* Font del design system: Bricolage Grotesque (display) + Instrument Sans (testo/UI).
+   File locali variabili in ../fonts/ (licenza OFL), nessuna richiesta a servizi esterni.
+   Se copi questo file in un altro progetto, aggiorna i percorsi url() verso la cartella fonts. */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../fonts/BricolageGrotesque.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../fonts/InstrumentSans.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../fonts/InstrumentSans-Italic.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}

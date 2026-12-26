@@ -1,477 +1,68 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="light" data-palette="neutro">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Design Standup</title>
-  <meta name="description" content="Design Standup privacy policy. Everything stays on your Mac — no analytics, no telemetry, no server.">
-  <link rel="icon" type="image/png" href="app-icon.png">
-  <link rel="canonical" href="https://designstandup.app/privacy">
-
-  <style>
-    :root {
-      --teal:        #2EB6BB;
-      --teal-strong: #0A4d52;
-      --teal-light:  #6FDFE2;
-      --bg:          #0B1113;
-      --bg-2:        #0E1719;
-      --surface:     #151F23;
-      --surface-2:   #1B282D;
-      --border:      rgba(255, 255, 255, 0.07);
-      --border-2:    rgba(255, 255, 255, 0.12);
-      --text:        #EAF1F2;
-      --text-muted:  rgba(234, 241, 242, 0.66);
-      --text-faint:  rgba(234, 241, 242, 0.40);
-      --max-width:   760px;
-      --radius:      16px;
-      --ease:        cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    a { color: var(--teal-light); text-decoration: none; transition: color 0.15s var(--ease); }
-    a:hover { color: var(--teal); }
-    :focus-visible { outline: 2px solid var(--teal-light); outline-offset: 3px; border-radius: 4px; }
-
-    /* Nav */
-    .nav-wrap {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 17, 19, 0.82);
-      backdrop-filter: saturate(160%) blur(16px);
-      -webkit-backdrop-filter: saturate(160%) blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      padding: 16px 24px;
-      display: flex; align-items: center; gap: 12px;
-      max-width: 1120px; margin: 0 auto;
-    }
-    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; color: var(--text); }
-    .nav-logo img { width: 30px; height: 30px; border-radius: 7px; }
-    .nav-back {
-      margin-left: auto;
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 14px; color: var(--text-muted);
-      transition: color 0.15s var(--ease);
-    }
-    .nav-back:hover { color: var(--text); }
-
-    /* Content */
-    main {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 64px 24px 120px;
-    }
-
-    .page-header {
-      margin-bottom: 48px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-    }
-    .page-header .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--teal-light);
-      padding: 5px 11px;
-      border: 1px solid var(--border-2);
-      border-radius: 999px;
-      background: rgba(46, 182, 187, 0.06);
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(28px, 5vw, 40px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
-    .meta {
-      font-size: 14px;
-      color: var(--text-faint);
-    }
-
-    /* Summary card */
-    .summary-card {
-      background: rgba(46, 182, 187, 0.06);
-      border: 1px solid rgba(46, 182, 187, 0.18);
-      border-radius: var(--radius);
-      padding: 24px 28px;
-      margin-bottom: 48px;
-    }
-    .summary-card h2 {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--teal-light);
-      margin-bottom: 16px;
-    }
-    .summary-card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .summary-card li {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      font-size: 15px;
-      color: var(--text-muted);
-    }
-    .summary-card li::before {
-      content: "✓";
-      color: var(--teal-light);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    /* Sections */
-    .prose h2 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-top: 48px;
-      margin-bottom: 16px;
-    }
-    .prose h2:first-child { margin-top: 0; }
-    .prose p {
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-    .prose p:last-child { margin-bottom: 0; }
-    .prose ul, .prose ol {
-      color: var(--text-muted);
-      padding-left: 20px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .prose code {
-      font-family: "SF Mono", "Fira Mono", monospace;
-      font-size: 13px;
-      background: var(--surface-2);
-      color: var(--teal-light);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .prose hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 40px 0;
-    }
-    .prose a { color: var(--teal-light); }
-    .prose a:hover { color: var(--teal); }
-
-    /* Data table */
-    .data-table-wrap {
-      overflow-x: auto;
-      margin: 20px 0 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      table-layout: fixed;
-    }
-    col.col-data  { width: 32%; }
-    col.col-why   { width: 42%; }
-    col.col-where { width: 26%; }
-    th {
-      text-align: left;
-      padding: 12px 16px;
-      background: var(--surface);
-      color: var(--text-faint);
-      font-weight: 600;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    td {
-      padding: 11px 16px;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      vertical-align: top;
-      line-height: 1.5;
-      word-break: break-word;
-      overflow-wrap: break-word;
-    }
-    td:first-child {
-      font-weight: 500;
-      color: var(--text);
-    }
-    td:last-child code {
-      display: inline-block;
-      word-break: break-all;
-      overflow-wrap: anywhere;
-    }
-    td code { font-size: 12px; }
-    tr:last-child td { border-bottom: none; }
-    .table-note {
-      font-size: 13px;
-      color: var(--text-faint);
-      margin-bottom: 24px;
-      padding-left: 4px;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 24px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-faint);
-    }
-    footer a { color: var(--text-muted); }
-    footer a:hover { color: var(--text); }
-
-    @media (max-width: 640px) {
-      main { padding: 40px 20px 80px; }
-      .summary-card { padding: 20px; }
-      th, td { padding: 10px 12px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy: Design Standup</title>
+<meta name="description" content="What data Design Standup handles, where it lives, and what it never does with it.">
+<link rel="canonical" href="https://designstandup.app/privacy">
+<link rel="icon" type="image/png" href="assets/img/icon-1.1.png">
+<link rel="stylesheet" href="assets/ds/dist/tokens.css">
+<link rel="stylesheet" href="assets/ds/web/fonts.css">
+<link rel="stylesheet" href="assets/ds/icons/phosphor/regular/style.css">
+<link rel="stylesheet" href="assets/ds/web/components.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-
-  <div class="nav-wrap">
-    <nav class="nav" aria-label="Site navigation">
-      <a href="/" class="nav-logo">
-        <img src="app-icon.png" alt="Design Standup icon" width="30" height="30">
-        Design Standup
-      </a>
-      <a href="/" class="nav-back" aria-label="Back to home">← Back</a>
+<body class="ds">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="brand" href="index.html"><img src="assets/img/icon-1.1.png" alt="" width="32" height="32">Design Standup</a>
+    <nav aria-label="Main">
+      <a class="ds-btn ds-btn--outline ds-btn--sm" href="support.html">Support</a>
     </nav>
   </div>
-
-  <main>
-    <header class="page-header">
-      <div class="eyebrow">Legal</div>
-      <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: 7 June 2026 &nbsp;·&nbsp; Author: Carlo Ciccarelli</p>
-    </header>
-
-    <div class="summary-card" role="note" aria-label="Plain-English summary">
-      <h2>Plain-English summary</h2>
-      <ul>
-        <li>Everything stays on your Mac. No analytics, no telemetry, no crash reports.</li>
-        <li>We only talk to the APIs you explicitly connect: Figma, Jira, GitHub, Trello, Linear, and Confluence.</li>
-        <li>Your tokens live in the macOS Keychain. Your settings live in your local UserDefaults.</li>
-        <li>Cached items live in your app's sandboxed Application Support folder, pruned after 30 days.</li>
-        <li>No data is ever sent to us. There is no "us" server.</li>
-      </ul>
-    </div>
-
-    <div class="prose">
-
-      <h2>What data is handled</h2>
-      <p>The app handles only data you provide directly:</p>
-
-      <div class="data-table-wrap">
-        <table>
-          <colgroup>
-            <col class="col-data">
-            <col class="col-why">
-            <col class="col-where">
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Data</th>
-              <th>Why</th>
-              <th>Stored where</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Figma Personal Access Token</td>
-              <td>Auth header on Figma API requests</td>
-              <td>macOS Keychain</td>
-            </tr>
-            <tr>
-              <td>Figma Team ID</td>
-              <td>URL path for Figma API</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>Figma File Keys (optional)</td>
-              <td>URL path for Figma API</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>Jira API Token</td>
-              <td>Basic Auth header on Jira API requests</td>
-              <td>macOS Keychain</td>
-            </tr>
-            <tr>
-              <td>Jira Base URL</td>
-              <td>Host for Jira API requests</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>Jira User Email</td>
-              <td>Basic Auth identity</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>GitHub Personal Access Token</td>
-              <td>Bearer auth header on GitHub API requests</td>
-              <td>macOS Keychain</td>
-            </tr>
-            <tr>
-              <td>GitHub Enterprise URL (optional)</td>
-              <td>Host for GitHub API requests</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>GitHub Repo allow-list (optional)</td>
-              <td>Filter for GitHub Search API query</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>Trello API Key</td>
-              <td>Query string <code>?key=…</code> on Trello API requests</td>
-              <td>macOS Keychain</td>
-            </tr>
-            <tr>
-              <td>Trello User Token</td>
-              <td>Query string <code>?token=…</code> on Trello API requests</td>
-              <td>macOS Keychain</td>
-            </tr>
-            <tr>
-              <td>Linear API Key</td>
-              <td>Auth header on Linear GraphQL requests</td>
-              <td>macOS Keychain</td>
-            </tr>
-            <tr>
-              <td>Confluence API Token</td>
-              <td>Basic Auth header on Confluence API requests</td>
-              <td>macOS Keychain</td>
-            </tr>
-            <tr>
-              <td>Confluence Base URL</td>
-              <td>Host for Confluence API requests</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>Confluence User Email</td>
-              <td>Basic Auth identity for Confluence</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>Cached digest items</td>
-              <td>Offline display + new-item detection. Items older than 30 days are pruned automatically.</td>
-              <td><code>~/Library/Containers/com.designstandupbot/Data/Library/Application Support/cache/items.json</code></td>
-            </tr>
-            <tr>
-              <td>Notification preferences</td>
-              <td>Per-source enable flags</td>
-              <td>UserDefaults</td>
-            </tr>
-            <tr>
-              <td>Snooze + read state</td>
-              <td>Local UX state. Snooze resets at midnight; read state is preserved.</td>
-              <td>Cached items JSON</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="table-note">All credentials are retained until you Disconnect the service or remove the app.</p>
-
-      <p>No background collection occurs. The app does not request location, contacts, calendar, microphone, camera, or any other system data.</p>
-
-      <hr>
-
-      <h2>What data leaves your device</h2>
-      <p>Network requests are made <strong>only</strong> to:</p>
-      <ul>
-        <li><code>api.figma.com</code> — only when Figma credentials are configured and a refresh occurs</li>
-        <li><code>your-tenant.atlassian.net</code> — the host you configured, only when Jira and/or Confluence credentials are configured (Confluence uses the same host under <code>/wiki/rest/api</code>)</li>
-        <li><code>api.github.com</code> (or your GitHub Enterprise host) — only when GitHub credentials are configured</li>
-        <li><code>api.trello.com</code> — only when Trello credentials are configured and a refresh occurs</li>
-        <li><code>api.linear.app</code> — only when Linear credentials are configured and a refresh occurs</li>
-        <li><code>designstandup.app</code> — only when the app checks for updates (anonymous GET to <code>/appcast.json</code>); no credentials sent, no telemetry</li>
-      </ul>
-      <p>These requests carry your credentials in standard auth artifacts. Figma, Atlassian (Jira / Confluence / Trello), GitHub, and Linear's own privacy policies govern how they handle those requests on their end.</p>
-      <p>No requests are made to any other host. No requests are made to a server owned by the app author or any third party.</p>
-
-      <hr>
-
-      <h2>What we do not do</h2>
-      <ul>
-        <li>No analytics (no Mixpanel, Segment, Amplitude, Firebase, or anything similar)</li>
-        <li>No crash reporting (no Sentry, Crashlytics, or anything similar)</li>
-        <li>No advertising SDKs</li>
-        <li>No third-party SDKs of any kind</li>
-        <li>No "phone home" requests to check for updates</li>
-        <li>No data resale or sharing</li>
-      </ul>
-
-      <hr>
-
-      <h2>macOS permissions</h2>
-      <p>The app requests permission for:</p>
-      <ul>
-        <li><strong>Notifications</strong> — to surface new mentions from your connected services. You can revoke this in System Settings → Notifications at any time.</li>
-        <li><strong>Network client</strong> (sandbox entitlement) — required for any API calls.</li>
-      </ul>
-      <p>The app does <em>not</em> request: Full Disk Access, Accessibility, Screen Recording, Camera, Microphone, Contacts, Calendar, Photos, or Location.</p>
-
-      <hr>
-
-      <h2>Third-party services</h2>
-      <p>When you connect Figma, Jira, GitHub, Trello, Linear, or Confluence, you interact with their services subject to their own terms:</p>
-      <ul>
-        <li><a href="https://www.figma.com/legal/privacy/" rel="noopener">Figma Privacy Policy</a></li>
-        <li><a href="https://www.atlassian.com/legal/privacy-policy" rel="noopener">Atlassian (Jira / Confluence / Trello) Privacy Policy</a></li>
-        <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a></li>
-        <li><a href="https://linear.app/legal/privacy" rel="noopener">Linear Privacy Policy</a></li>
-      </ul>
-      <p>Design Standup has no user account, no server, and no backend. There is no third-party processor.</p>
-
-      <hr>
-
-      <h2>Your rights and control</h2>
-      <ul>
-        <li><strong>Disconnect a service</strong> — Settings → tap "Disconnect" on the service card. This deletes the token from Keychain and the IDs/URLs from UserDefaults.</li>
-        <li><strong>Stop notifications</strong> — Settings → toggle "Enable notifications" off, or revoke at the system level in System Settings → Notifications.</li>
-        <li><strong>Delete all local data</strong> — quit the app and remove the app bundle. The sandbox container at <code>~/Library/Containers/com.designstandupbot/</code> contains all app data and is removed when you drag the app to Trash and empty it.</li>
-      </ul>
-
-      <hr>
-
-      <h2>Children</h2>
-      <p>Design Standup is a professional tool for designers and developers. It is not directed at children under 13 and does not knowingly handle data from them.</p>
-
-      <hr>
-
-      <h2>Changes to this policy</h2>
-      <p>The "Last updated" date at the top of this page reflects the most recent change. If a future release materially changes data handling, the policy will be updated and the change noted in release notes.</p>
-
-      <hr>
-
-      <h2>Contact</h2>
-      <p>Carlo Ciccarelli — <a href="mailto:info@carlociccarelli.com">info@carlociccarelli.com</a></p>
-
-    </div>
-  </main>
-
-  <footer>
-    <p>© 2026 Carlo Ciccarelli &nbsp;·&nbsp; <a href="/">Design Standup</a></p>
-  </footer>
-
+</header>
+<main id="main" class="wrap prose">
+<h1 class="ds-display">Privacy Policy</h1>
+<p class="fine">Last updated: 26 December 2026 · Author: Carlo Ciccarelli</p>
+<h2>Plain-English summary</h2>
+<ul><li>Everything stays on your Mac. No analytics, no telemetry, no crash reports.</li><li>We only talk to the APIs you explicitly connect: Figma, Jira, GitHub, Trello, and Confluence.</li><li>Your tokens live in the macOS Keychain. Your IDs live in your local UserDefaults.</li><li>Cached items live in your app's sandboxed Application Support folder, pruned after 6 months.</li><li>Your data is never sent to us. The Mac App Store version never contacts us at all.</li></ul>
+<h2>What data is collected</h2>
+<p>The app handles only data you provide it directly:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Data the app handles"><table><thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Stored where</th><th scope="col">Retention</th></tr></thead><tbody><tr><td>Figma Personal Access Token</td><td>Auth header on Figma API requests</td><td>macOS Keychain</td><td>Until you Disconnect the service</td></tr><tr><td>Figma Team ID</td><td>URL path for Figma API</td><td>UserDefaults</td><td>Same</td></tr><tr><td>Figma File Keys (optional)</td><td>URL path for Figma API</td><td>UserDefaults</td><td>Same</td></tr><tr><td>Jira API Token</td><td>Basic Auth header on Jira API requests</td><td>macOS Keychain</td><td>Same</td></tr><tr><td>Jira Base URL</td><td>Host for Jira API requests</td><td>UserDefaults</td><td>Same</td></tr><tr><td>Jira User Email</td><td>Basic Auth Identity</td><td>UserDefaults</td><td>Same</td></tr><tr><td>GitHub Personal Access Token</td><td>Bearer auth header on GitHub API requests</td><td>macOS Keychain</td><td>Same</td></tr><tr><td>GitHub Enterprise URL (optional)</td><td>Host for GitHub API requests (when not using github.com)</td><td>UserDefaults</td><td>Same</td></tr><tr><td>GitHub Repo Allow-list (optional)</td><td>Filter for the GitHub Search API query</td><td>UserDefaults</td><td>Same</td></tr><tr><td>Trello API Key</td><td>Query string <code>?key=…</code> on Trello API requests</td><td>macOS Keychain</td><td>Same</td></tr><tr><td>Trello User Token</td><td>Query string <code>?token=…</code> on Trello API requests</td><td>macOS Keychain</td><td>Same</td></tr><tr><td>Confluence API Token</td><td>Basic Auth header on Confluence API requests</td><td>macOS Keychain</td><td>Same</td></tr><tr><td>Confluence Base URL</td><td>Host for Confluence API requests</td><td>UserDefaults</td><td>Same</td></tr><tr><td>Confluence User Email</td><td>Basic Auth identity for Confluence</td><td>UserDefaults</td><td>Same</td></tr><tr><td>Cached digest items</td><td>Offline display + new-item detection</td><td>App sandbox: <code>~/Library/Containers/com.designstandupbot/Data/Library/Application Support/com.designstandupbot/items.json</code></td><td>Items older than 6 months are pruned on every save</td></tr><tr><td>Notification preferences</td><td>Per-source enable flags</td><td>UserDefaults</td><td>Same</td></tr><tr><td>Snooze + read state</td><td>Local UX state</td><td>Cached items JSON</td><td>Snooze resets at midnight; read state preserved</td></tr></tbody></table></div>
+<p>No background collection occurs. The app does not request location, contacts, calendar, microphone, camera, or any other system data.</p>
+<h2>What data is sent off-device</h2>
+<p>Network requests are made <strong>only</strong> to:</p>
+<ul><li><code>api.figma.com</code> — only when you have Figma credentials configured and a refresh occurs</li><li><code>your-tenant.atlassian.net</code> — the host you configured, only when Jira and/or Confluence credentials are configured (Confluence uses the same host under <code>/wiki/rest/api</code>)</li><li><code>api.github.com</code> (or your GitHub Enterprise host) — only when GitHub credentials are configured</li><li><code>api.trello.com</code> — only when you have Trello credentials configured and a refresh occurs</li><li><code>designstandup.app</code> — only in the older direct-download version (the DMG), when it checks for updates: an anonymous GET to <code>/appcast.json</code>, with no credentials, user identifier or body</li></ul>
+<p>These requests carry your credentials in standard auth artifacts: <code>X-Figma-Token</code>, <code>Authorization: Basic ...</code> (Jira and Confluence), <code>Authorization: Bearer ...</code> (GitHub), and <code>?key=…&amp;token=…</code> query parameters (Trello, per their API convention). Figma, Atlassian (Jira / Confluence / Trello), and GitHub's privacy policies govern how they handle those requests on their end.</p>
+<p>The Mac App Store version makes no update check: the App Store updates it. In the direct-download version the check reaches <code>designstandup.app</code>, the author's site, hosted on Vercel; as with any web request, the host sees your IP address, and you can turn the check off in Settings. Version 1.0 of the direct download could also connect to Linear (<code>api.linear.app</code>) with an API key kept in the Keychain. No requests are made to any other host.</p>
+<h2>What we do not do</h2>
+<ul><li>No analytics (no Mixpanel, Segment, Amplitude, Firebase, anything)</li><li>No crash reporting (no Sentry, Crashlytics, anything)</li><li>No advertising SDKs</li><li>No third-party SDKs of any kind</li><li>No identifier or usage data in the direct-download version's update check</li><li>No data resale or sharing</li><li>No background data export beyond user-configured Figma / Jira / GitHub / Trello / Confluence fetches</li></ul>
+<h2>Apple</h2>
+<p>If you chose in macOS to share diagnostics with app developers, Apple may give us crash reports from the Mac App Store version. Apple collects them under its own privacy policy; the app sends nothing itself.</p>
+<h2>Third-party services</h2>
+<p>When you connect Figma, Jira, GitHub, Trello, or Confluence, you are interacting with their services subject to their own terms:</p>
+<ul><li><strong>Figma</strong>: <a href="https://www.figma.com/legal/privacy/">https://www.figma.com/legal/privacy/</a></li><li><strong>Atlassian (Jira / Confluence / Trello)</strong>: <a href="https://www.atlassian.com/legal/privacy-policy">https://www.atlassian.com/legal/privacy-policy</a></li><li><strong>GitHub</strong>: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></li></ul>
+<p>Design Standup does not have its own user account, server, or backend. There is no third-party processor.</p>
+<h2>macOS Permissions</h2>
+<p>The app requests permission for:</p>
+<ul><li><strong>Notifications</strong> (<code>UNUserNotificationCenter</code>) — only to surface new mentions on your menu bar. You can revoke this in System Settings → Notifications at any time.</li><li><strong>Network client</strong> (sandbox entitlement) — required for any API calls.</li></ul>
+<p>The app does <strong>not</strong> request:</p>
+<ul><li>Full Disk Access</li><li>Accessibility</li><li>Screen Recording</li><li>Camera, Microphone, Contacts, Calendar, Photos, Location</li></ul>
+<h2>Your rights and control</h2>
+<ul><li><strong>Disconnect a service</strong> — Settings → tap "Disconnect" on the service card. This deletes the token from Keychain and the IDs/URLs from UserDefaults.</li><li><strong>Stop notifications</strong> — Settings → toggle "Enable notifications" off, or revoke at the system level.</li><li><strong>Delete all local data</strong> — first Disconnect each service, which removes its token from the Keychain. Then quit the app, move it to the Trash, and delete the folder <code>~/Library/Containers/com.designstandupbot/</code>. Moving the app to the Trash alone does not remove either of these.</li></ul>
+<h2>Children</h2>
+<p>Design Standup is a professional tool. It is not directed at children under 13 and does not knowingly collect data from them.</p>
+<h2>Changes to this policy</h2>
+<p>This file is versioned with the app source. The "Last updated" date at the top reflects the most recent change. If a future release materially changes data handling, the bundled policy will be updated and the change noted in release notes.</p>
+<h2>Contact</h2>
+<p>Carlo Ciccarelli — <code>info@carlociccarelli.com</code></p>
+</main>
+<footer class="wrap foot">
+  <span class="brand"><img src="assets/img/icon-1.1.png" alt="" width="24" height="24">Design Standup</span>
+  <span><a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/carlociccarelli/design-standup-bot/issues">Report an issue</a></span>
+  <span>© 2026 <a href="https://www.carlociccarelli.com">Carlo Ciccarelli</a></span>
+</footer>
 </body>
 </html>

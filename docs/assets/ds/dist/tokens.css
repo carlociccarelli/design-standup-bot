@@ -1,0 +1,396 @@
+/* GENERATO da scripts/build-tokens.mjs — non modificare a mano */
+:root {
+  --background: #F5EFE1;
+  --foreground: #0A2947;
+  --card: #FBF7EC;
+  --card-foreground: #0A2947;
+  --popover: #FBF7EC;
+  --popover-foreground: #0A2947;
+  --primary: #1D4A7A;
+  --primary-foreground: #F5EFE1;
+  --secondary: #E8DCC0;
+  --secondary-foreground: #0A2947;
+  --muted: #EDE4CF;
+  --muted-foreground: #6B5A45;
+  --accent: #D9E3EA;
+  --accent-foreground: #133458;
+  --destructive: #790D16;
+  --destructive-foreground: #FFFFFF;
+  --success: #5B6417;
+  --warning: #80510A;
+  --border: #DDD0B3;
+  --input: #CDBF9F;
+  --ring: #1D4A7A;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  --radius: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 48px;
+  --text-5xl: 64px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --tracking-display: -0.03em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --leading-display: 1;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #0B1F36;
+    --foreground: #F3E4C9;
+    --card: #112A47;
+    --card-foreground: #F3E4C9;
+    --popover: #112A47;
+    --popover-foreground: #F3E4C9;
+    --primary: #AEC4D4;
+    --primary-foreground: #0B1F36;
+    --secondary: #1B3A5E;
+    --secondary-foreground: #F3E4C9;
+    --muted: #163350;
+    --muted-foreground: #9FB3C6;
+    --accent: #1F4466;
+    --accent-foreground: #D9E6F0;
+    --destructive: #C84C46;
+    --destructive-foreground: #FFFFFF;
+    --success: #A5AF79;
+    --warning: #D99B21;
+    --border: #24425F;
+    --input: #2E4D6D;
+    --ring: #AEC4D4;
+  }
+}
+
+.dark {
+  --background: #0B1F36;
+  --foreground: #F3E4C9;
+  --card: #112A47;
+  --card-foreground: #F3E4C9;
+  --popover: #112A47;
+  --popover-foreground: #F3E4C9;
+  --primary: #AEC4D4;
+  --primary-foreground: #0B1F36;
+  --secondary: #1B3A5E;
+  --secondary-foreground: #F3E4C9;
+  --muted: #163350;
+  --muted-foreground: #9FB3C6;
+  --accent: #1F4466;
+  --accent-foreground: #D9E6F0;
+  --destructive: #C84C46;
+  --destructive-foreground: #FFFFFF;
+  --success: #A5AF79;
+  --warning: #D99B21;
+  --border: #24425F;
+  --input: #2E4D6D;
+  --ring: #AEC4D4;
+}
+
+/* Palette bosco: data-palette="bosco" su <html> */
+[data-palette="bosco"] {
+  --background: #F1F3EA;
+  --foreground: #14261C;
+  --card: #FAFBF5;
+  --card-foreground: #14261C;
+  --popover: #FAFBF5;
+  --popover-foreground: #14261C;
+  --primary: #2F5D3A;
+  --primary-foreground: #F4F6EE;
+  --secondary: #DCE3CF;
+  --secondary-foreground: #14261C;
+  --muted: #E6EADC;
+  --muted-foreground: #516054;
+  --accent: #D3E2CF;
+  --accent-foreground: #173A24;
+  --destructive: #8E1F1A;
+  --destructive-foreground: #FFFFFF;
+  --success: #005E7A;
+  --warning: #7A5200;
+  --border: #D3DAC5;
+  --input: #C0C9B0;
+  --ring: #2F5D3A;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-palette="bosco"]:not(.light) {
+    --background: #0F1D16;
+    --foreground: #E4ECDA;
+    --card: #17281F;
+    --card-foreground: #E4ECDA;
+    --popover: #17281F;
+    --popover-foreground: #E4ECDA;
+    --primary: #9CC5A1;
+    --primary-foreground: #0F1D16;
+    --secondary: #24392D;
+    --secondary-foreground: #E4ECDA;
+    --muted: #1D3127;
+    --muted-foreground: #A3B5A4;
+    --accent: #2C4636;
+    --accent-foreground: #DCEBD8;
+    --destructive: #F08A7E;
+    --destructive-foreground: #0F1D16;
+    --success: #63CBE6;
+    --warning: #E0B04A;
+    --border: #2B4235;
+    --input: #355041;
+    --ring: #9CC5A1;
+  }
+}
+
+[data-palette="bosco"].dark {
+  --background: #0F1D16;
+  --foreground: #E4ECDA;
+  --card: #17281F;
+  --card-foreground: #E4ECDA;
+  --popover: #17281F;
+  --popover-foreground: #E4ECDA;
+  --primary: #9CC5A1;
+  --primary-foreground: #0F1D16;
+  --secondary: #24392D;
+  --secondary-foreground: #E4ECDA;
+  --muted: #1D3127;
+  --muted-foreground: #A3B5A4;
+  --accent: #2C4636;
+  --accent-foreground: #DCEBD8;
+  --destructive: #F08A7E;
+  --destructive-foreground: #0F1D16;
+  --success: #63CBE6;
+  --warning: #E0B04A;
+  --border: #2B4235;
+  --input: #355041;
+  --ring: #9CC5A1;
+}
+
+/* Palette argilla: data-palette="argilla" su <html> */
+[data-palette="argilla"] {
+  --background: #F6EEE6;
+  --foreground: #2B1A14;
+  --card: #FDF8F3;
+  --card-foreground: #2B1A14;
+  --popover: #FDF8F3;
+  --popover-foreground: #2B1A14;
+  --primary: #A3472A;
+  --primary-foreground: #FFF6EE;
+  --secondary: #EBDDCF;
+  --secondary-foreground: #2B1A14;
+  --muted: #F0E4D8;
+  --muted-foreground: #6D564A;
+  --accent: #F1D9C9;
+  --accent-foreground: #4A2113;
+  --destructive: #94143F;
+  --destructive-foreground: #FFFFFF;
+  --success: #4C6320;
+  --warning: #745600;
+  --border: #E2D0C0;
+  --input: #D2BCA9;
+  --ring: #A3472A;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-palette="argilla"]:not(.light) {
+    --background: #1E1512;
+    --foreground: #F2E3D5;
+    --card: #2A1E19;
+    --card-foreground: #F2E3D5;
+    --popover: #2A1E19;
+    --popover-foreground: #F2E3D5;
+    --primary: #E8A07F;
+    --primary-foreground: #1E1512;
+    --secondary: #3D2C25;
+    --secondary-foreground: #F2E3D5;
+    --muted: #33241E;
+    --muted-foreground: #BFA798;
+    --accent: #4A342B;
+    --accent-foreground: #F8E4D6;
+    --destructive: #F26D8E;
+    --destructive-foreground: #1E1512;
+    --success: #AFC074;
+    --warning: #E5BC4C;
+    --border: #463229;
+    --input: #554036;
+    --ring: #E8A07F;
+  }
+}
+
+[data-palette="argilla"].dark {
+  --background: #1E1512;
+  --foreground: #F2E3D5;
+  --card: #2A1E19;
+  --card-foreground: #F2E3D5;
+  --popover: #2A1E19;
+  --popover-foreground: #F2E3D5;
+  --primary: #E8A07F;
+  --primary-foreground: #1E1512;
+  --secondary: #3D2C25;
+  --secondary-foreground: #F2E3D5;
+  --muted: #33241E;
+  --muted-foreground: #BFA798;
+  --accent: #4A342B;
+  --accent-foreground: #F8E4D6;
+  --destructive: #F26D8E;
+  --destructive-foreground: #1E1512;
+  --success: #AFC074;
+  --warning: #E5BC4C;
+  --border: #463229;
+  --input: #554036;
+  --ring: #E8A07F;
+}
+
+/* Palette neutro: data-palette="neutro" su <html> */
+[data-palette="neutro"] {
+  --background: #ECE8DD;
+  --foreground: #2B2A26;
+  --card: #F6F3EA;
+  --card-foreground: #2B2A26;
+  --popover: #F6F3EA;
+  --popover-foreground: #2B2A26;
+  --primary: #4A5A5C;
+  --primary-foreground: #F6F3EA;
+  --secondary: #DCD6C6;
+  --secondary-foreground: #2B2A26;
+  --muted: #E4DFD2;
+  --muted-foreground: #5F5948;
+  --accent: #D5D9D6;
+  --accent-foreground: #2E3C3E;
+  --destructive: #8A2E24;
+  --destructive-foreground: #FFFFFF;
+  --success: #577429;
+  --warning: #8A5A12;
+  --border: #D2CBB8;
+  --input: #BFB7A2;
+  --ring: #4A5A5C;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-palette="neutro"]:not(.light) {
+    --background: #1F2221;
+    --foreground: #E6E1D3;
+    --card: #282C2A;
+    --card-foreground: #E6E1D3;
+    --popover: #282C2A;
+    --popover-foreground: #E6E1D3;
+    --primary: #A9BBB6;
+    --primary-foreground: #1F2221;
+    --secondary: #343A37;
+    --secondary-foreground: #E6E1D3;
+    --muted: #2D3331;
+    --muted-foreground: #9EA8A2;
+    --accent: #3A4744;
+    --accent-foreground: #D5E0DA;
+    --destructive: #D9796E;
+    --destructive-foreground: #1F2221;
+    --success: #C2D88A;
+    --warning: #D9A441;
+    --border: #3A4340;
+    --input: #4A5552;
+    --ring: #A9BBB6;
+  }
+}
+
+[data-palette="neutro"].dark {
+  --background: #1F2221;
+  --foreground: #E6E1D3;
+  --card: #282C2A;
+  --card-foreground: #E6E1D3;
+  --popover: #282C2A;
+  --popover-foreground: #E6E1D3;
+  --primary: #A9BBB6;
+  --primary-foreground: #1F2221;
+  --secondary: #343A37;
+  --secondary-foreground: #E6E1D3;
+  --muted: #2D3331;
+  --muted-foreground: #9EA8A2;
+  --accent: #3A4744;
+  --accent-foreground: #D5E0DA;
+  --destructive: #D9796E;
+  --destructive-foreground: #1F2221;
+  --success: #C2D88A;
+  --warning: #D9A441;
+  --border: #3A4340;
+  --input: #4A5552;
+  --ring: #A9BBB6;
+}
+
+/* Movimento ridotto: le durate si azzerano, quindi ogni transizione che usa i token diventa istantanea */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}
+
+/* Tailwind v4: espone i token come utility (bg-primary, text-muted-foreground, rounded-md...) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

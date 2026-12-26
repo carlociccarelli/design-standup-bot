@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" class="light" data-palette="neutro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support: Design Standup</title>
+<meta name="description" content="Help with Design Standup: contact, tokens, common problems and removing your data.">
+<link rel="canonical" href="https://designstandup.app/support">
+<link rel="icon" type="image/png" href="assets/img/icon-1.1.png">
+<link rel="stylesheet" href="assets/ds/dist/tokens.css">
+<link rel="stylesheet" href="assets/ds/web/fonts.css">
+<link rel="stylesheet" href="assets/ds/icons/phosphor/regular/style.css">
+<link rel="stylesheet" href="assets/ds/web/components.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="ds">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="brand" href="index.html"><img src="assets/img/icon-1.1.png" alt="" width="32" height="32">Design Standup</a>
+    <nav aria-label="Main">
+      <a class="ds-btn ds-btn--outline ds-btn--sm" href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap prose">
+<h1 class="ds-display">Support</h1>
+<p class="fine">Design Standup for macOS 14 Sonoma or later</p>
+<h2>Contact</h2>
+<p>Write to <a href="mailto:info@carlociccarelli.com">info@carlociccarelli.com</a>, or <a href="https://github.com/carlociccarelli/design-standup-bot/issues">open an issue</a> on GitHub. Please don't send tokens: we never need them.</p>
+<h2>Where is the app?</h2>
+<p>Design Standup lives in the menu bar, at the top of the screen. It has no Dock icon and no main window. Click its icon to open it; the power button in its header quits it.</p>
+<h2>Getting a token</h2>
+<p>Each service needs a token that you create on the provider's site. The cards in Settings link to the instructions, and so does <a href="index.html#sources">the list of services</a>. The app only reads.</p>
+<h2>A service stopped loading</h2>
+<ul><li>Tokens expire, Atlassian ones in particular. Create a new one and paste it in Settings.</li><li>Press "Test connection" on the card: the message says what the provider answered.</li><li>Figma needs a Team ID or the links of the files to watch.</li><li>If the message mentions the Keychain, press "Retry" and choose "Allow" when macOS asks.</li></ul>
+<h2>Notifications don't arrive</h2>
+<p>Check that they're on in the app's Settings and in System Settings → Notifications.</p>
+<h2>Removing your data</h2>
+<p>Disconnect each service in Settings: that deletes its token from the Keychain. Then quit the app, move it to the Trash, and delete the folder <code>~/Library/Containers/com.designstandupbot/</code>.</p>
+</main>
+<footer class="wrap foot">
+  <span class="brand"><img src="assets/img/icon-1.1.png" alt="" width="24" height="24">Design Standup</span>
+  <span><a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/carlociccarelli/design-standup-bot/issues">Report an issue</a></span>
+  <span>© 2026 <a href="https://www.carlociccarelli.com">Carlo Ciccarelli</a></span>
+</footer>
+</body>
+</html>
