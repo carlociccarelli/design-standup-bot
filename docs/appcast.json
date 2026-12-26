@@ -1,18 +1,23 @@
 {
-  "latestVersion": "1.0",
+  "latestVersion": "1.1",
   "minOSVersion": "14.0",
-  "releaseDate": "2026-06-07T09:00:00Z",
+  "releaseDate": "2026-12-26T12:00:00Z",
   "downloads": {
     "arm64": {
       "url": "https://designstandup.app/DesignStandupBot-AppleSilicon.dmg",
-      "sha256": "PENDING-FILL-ON-NEXT-RELEASE-ARM"
+      "sha256": "fe12b2a0b09cec8d675a1d948abaf7a688bb80c87811eae70acd5c6161c64dee"
     },
     "x86_64": {
       "url": "https://designstandup.app/DesignStandupBot-Intel.dmg",
-      "sha256": "PENDING-FILL-ON-NEXT-RELEASE-INTEL"
+      "sha256": "0ca8c915b5a03befa6ba60dbeb045ca8cb7dbb1ae19fec3b1248a905f8a47980"
     }
   },
   "releaseNotes": [
+    {
+      "version": "1.1",
+      "date": "2026-12-26",
+      "markdown": "## What's new in 1.1\n\n- A new, light look, a new icon and clearer screens for empty, loading, offline and error.\n- One list, newest first, with a filter and a count for each service.\n- Every service card explains where to find its token or key.\n- Fixed: tokens save correctly, one failing service no longer hides the others, read and snoozed items stay that way.\n- Items are now kept on your Mac for up to 6 months.\n\n**Before you update:** Linear is no longer supported, and the app deletes its saved Linear key. Version 1.1 doesn't check for updates: new versions will be on designstandup.app.\n\nAfter updating, you may need to paste your tokens once more."
+    },
     {
       "version": "1.0",
       "date": "2026-06-07",

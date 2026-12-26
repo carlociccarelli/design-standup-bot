@@ -3,7 +3,7 @@
 Your daily design standup, in the macOS menu bar.
 
 A native macOS menu bar app that aggregates **Figma mentions**, **Jira issues**,
-**GitHub PRs**, **Trello cards**, **Linear issues**, and **Confluence mentions
+**GitHub PRs**, **Trello cards**, and **Confluence mentions
 + inline tasks** into one glanceable popover. Built for UX leads who don't
 want to start the day with seven browser tabs.
 
@@ -40,29 +40,12 @@ The DMG is **ad-hoc signed** (no Apple Developer Program), so macOS will
 warn you the first time you open it. The bypass takes ~10 seconds and
 only needs to happen once:
 
-**Method B — System Settings (current macOS: Sonoma, Sequoia, Tahoe)**
-
-On any recent macOS the initial warning only offers *"Move to Trash" /
-*"Done"* — no *Open Anyway* button. Use this path:
-
-1. Click **Done** on the warning (NOT *Move to Trash*)
+1. Click **Done** on the warning (not *Move to Trash*)
 2. Open **System Settings → Privacy & Security**
-3. Scroll down — you'll see *"DesignStandupBot was blocked from use…"*
-4. Click **Open Anyway**, confirm with Touch ID / password
+3. Scroll down to *"DesignStandupBot was blocked…"*
+4. Click **Open Anyway** and confirm
 
-**Method A — Right-click (older macOS only)**
-
-On macOS versions older than Sonoma (or systems that haven't received
-recent Gatekeeper updates) the legacy right-click trick still works:
-
-1. Right-click (or Control-click) `DesignStandupBot.app` in `/Applications`
-2. Choose **Open** from the menu
-3. Click **Open** in the confirmation dialog
-
-If your Mac is up to date, this option no longer appears — use Method B.
-
-After either method, macOS whitelists the app — every subsequent launch
-is silent.
+After that, macOS opens the app normally.
 
 > **Note:** there is no `Releases` tab on this repo. The DMG is distributed
 > only via the landing so download attribution stays on a single channel.
@@ -77,7 +60,7 @@ is silent.
   in the app itself
 - Tokens live in the macOS Keychain; preferences in UserDefaults
 - Network requests **only** to the services you connect (Figma, Jira, GitHub,
-  Trello, Linear, Confluence). Nothing else.
+  Trello, Confluence). Nothing else.
 
 Full details: [PRIVACY.md](PRIVACY.md).
 
