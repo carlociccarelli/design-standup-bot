@@ -1,22 +1,22 @@
 {
   "latestVersion": "1.1",
   "minOSVersion": "14.0",
-  "releaseDate": "2026-12-27T12:00:00Z",
+  "releaseDate": "2026-12-27T18:00:00Z",
   "downloads": {
     "arm64": {
       "url": "https://designstandup.app/DesignStandupBot-AppleSilicon.dmg",
-      "sha256": "a3fe429ce6bf29a40d72871e60bf5bf1f6d19a7964493379944465b11d647ffb"
+      "sha256": "5337b20ee7b26bb5960b60d95d74797ce67ddd735b1c4df6623462c22ee678f8"
     },
     "x86_64": {
       "url": "https://designstandup.app/DesignStandupBot-Intel.dmg",
-      "sha256": "eb1736ac266ca8681bbfcb0d91e0afeb58d7307ab7a00ca4295de483f604f91e"
+      "sha256": "1ac6080fc2db24366cbf618f63347b4c410c88c7e344d79db6b6e655361fec63"
     }
   },
   "releaseNotes": [
     {
       "version": "1.1",
       "date": "2026-12-27",
-      "markdown": "## What's new in 1.1\n\n- A new, light look, a new icon and clearer screens for empty, loading, offline and error.\n- One list, newest first, with a filter and a count for each service.\n- Every service card explains where to find its token or key.\n- Fixed: tokens save correctly, one failing service no longer hides the others, read and snoozed items stay that way.\n- Items are now kept on your Mac for up to 6 months.\n- The Figma card says what is missing before it can be saved.\n\n**Before you update:** Linear is no longer supported, and the app deletes its saved Linear key. Version 1.1 doesn't check for updates: new versions will be on designstandup.app.\n\nAfter updating, you may need to paste your tokens once more."
+      "markdown": "## What's new in 1.1\n\n- A new, light look, a new icon and clearer screens for empty, loading, offline and error.\n- One list, newest first, with a filter and a count for each service.\n- Every service card explains where to find its token or key.\n- Fixed: tokens save correctly, one failing service no longer hides the others, read and snoozed items stay that way.\n- Items are now kept on your Mac for up to 6 months.\n- The Figma card says what is missing before it can be saved.\n- GitHub lists the commits you pushed in the last 7 days; Figma lists the mentions you write yourself.\n\n**Before you update:** Linear is no longer supported, and the app deletes its saved Linear key. Version 1.1 doesn't check for updates: new versions will be on designstandup.app.\n\nAfter updating, you may need to paste your tokens once more."
     },
     {
       "version": "1.0",
