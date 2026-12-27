@@ -3,7 +3,7 @@
 Your daily design standup, in the macOS menu bar.
 
 A native macOS menu bar app that aggregates **Figma mentions**, **Jira issues**,
-**GitHub PRs**, **Trello cards**, and **Confluence mentions
+**GitHub PRs and your pushed commits**, **Trello cards**, and **Confluence mentions
 + inline tasks** into one glanceable popover. Built for UX leads who don't
 want to start the day with seven browser tabs.
 
@@ -11,6 +11,26 @@ want to start the day with seven browser tabs.
 → **[Privacy Policy](PRIVACY.md)** · **[Third-party compliance](THIRD-PARTY-COMPLIANCE.md)**
 
 ![App icon](docs/app-icon.png)
+
+---
+
+## What it does
+
+- **Figma** — open comments that mention you, including the ones you write
+  yourself. Watches a team, or the files whose links you paste.
+- **Jira** — open issues assigned to you, plus the ones you watch.
+- **GitHub** — open issues and pull requests that involve you or wait for your
+  review, and the commits you pushed in the last 7 days, on any branch. GitHub
+  can take a few hours to report a push.
+- **Trello** — cards assigned to you and mentions.
+- **Confluence** — mentions and unfinished action items.
+
+**Mark all as read** keeps the items in the list. **Clear all** empties the tab
+you are looking at: from then on only newer activity is listed. The app checks
+every 15, 30 or 60 minutes, so refresh before clearing if you don't want to skip
+something not fetched yet.
+
+Your own commits and mentions arrive already read, with no notification.
 
 ---
 

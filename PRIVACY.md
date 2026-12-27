@@ -1,6 +1,6 @@
 # Privacy Policy — Design Standup
 
-**Last updated:** 26 December 2026
+**Last updated:** 27 December 2026
 **Author:** Carlo Ciccarelli
 
 This document describes what data Design Standup handles, where it lives,
@@ -59,6 +59,8 @@ Network requests are made **only** to:
 - `api.github.com` (or your GitHub Enterprise host) — only when GitHub credentials are configured
 - `api.trello.com` — only when you have Trello credentials configured and a refresh occurs
 - `designstandup.app` — only in version 1.0 of the direct download, when it checks for updates: an anonymous GET to `/appcast.json`, with no credentials, user identifier or body
+
+With GitHub connected, the app also reads your recent activity and the commits in your pushes, to list what you pushed. When you press “Clear all”, the date and time (and the identifiers of undated items) are saved in UserDefaults on your Mac.
 
 These requests carry your credentials in standard auth artifacts: `X-Figma-Token`,
 `Authorization: Basic ...` (Jira and Confluence), `Authorization: Bearer ...` (GitHub),

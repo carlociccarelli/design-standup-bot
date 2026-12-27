@@ -25,7 +25,7 @@
 </header>
 <main id="main" class="wrap prose">
 <h1 class="ds-display">Privacy Policy</h1>
-<p class="fine">Last updated: 26 December 2026 · Author: Carlo Ciccarelli</p>
+<p class="fine">Last updated: 27 December 2026 · Author: Carlo Ciccarelli</p>
 <h2>Plain-English summary</h2>
 <ul><li>Everything stays on your Mac. No analytics, no telemetry, no crash reports.</li><li>We only talk to the APIs you explicitly connect: Figma, Jira, GitHub, Trello, and Confluence.</li><li>Your tokens live in the macOS Keychain. Your IDs live in your local UserDefaults.</li><li>Cached items live in your app's sandboxed Application Support folder, pruned after 6 months.</li><li>Your data is never sent to us. Version 1.1 never contacts us at all.</li></ul>
 <h2>What data is collected</h2>
@@ -35,6 +35,7 @@
 <h2>What data is sent off-device</h2>
 <p>Network requests are made <strong>only</strong> to:</p>
 <ul><li><code>api.figma.com</code> — only when you have Figma credentials configured and a refresh occurs</li><li><code>your-tenant.atlassian.net</code> — the host you configured, only when Jira and/or Confluence credentials are configured (Confluence uses the same host under <code>/wiki/rest/api</code>)</li><li><code>api.github.com</code> (or your GitHub Enterprise host) — only when GitHub credentials are configured</li><li><code>api.trello.com</code> — only when you have Trello credentials configured and a refresh occurs</li><li><code>designstandup.app</code> — only in version 1.0 of the direct download, when it checks for updates: an anonymous GET to <code>/appcast.json</code>, with no credentials, user identifier or body</li></ul>
+<p>With GitHub connected, the app also reads your recent activity and the commits in your pushes, to list what you pushed. When you press “Clear all”, the date and time (and the identifiers of undated items) are saved in UserDefaults on your Mac.</p>
 <p>These requests carry your credentials in standard auth artifacts: <code>X-Figma-Token</code>, <code>Authorization: Basic ...</code> (Jira and Confluence), <code>Authorization: Bearer ...</code> (GitHub), and <code>?key=…&amp;token=…</code> query parameters (Trello, per their API convention). Figma, Atlassian (Jira / Confluence / Trello), and GitHub's privacy policies govern how they handle those requests on their end.</p>
 <p>Version 1.1, from the Mac App Store or as a direct download, makes no update check. In version 1.0 of the direct download the check reaches <code>designstandup.app</code>, the author's site, hosted on Vercel; as with any web request, the host sees your IP address, and you can turn the check off in Settings. Version 1.0 could also connect to Linear (<code>api.linear.app</code>) with an API key kept in the Keychain. No requests are made to any other host.</p>
 <h2>What we do not do</h2>
